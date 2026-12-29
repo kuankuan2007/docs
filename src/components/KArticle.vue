@@ -156,16 +156,17 @@ watch(
   inset: 0;
   overflow: auto;
   opacity: 1;
+  transform-origin: left center;
   &.page-enter-active,
   &.page-leave-active {
     @include motion.transition(0.3s);
   }
   &.page-enter-from {
-    transform: translateX(100%);
+    transform: scale(1.2);
     opacity: 0;
   }
   &.page-leave-to {
-    transform: translateX(-100%);
+    transform: scale(0.8);
     user-select: none;
     pointer-events: none;
     opacity: 0;
