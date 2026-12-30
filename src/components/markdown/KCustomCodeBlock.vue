@@ -36,7 +36,7 @@
 <script setup lang="ts">
 import type { KMarkdownCodeBlockNode } from '@kuankuan/k-markdown-parser/nodes/core';
 import KMarkdownCodeBlock from '@kuankuan/k-markdown-vue/src/nodesEle/KMdEleCodeBlock.vue';
-import { copyText } from '@kuankuan/assist-2026/utils';
+import { copyText } from '@kuankuan/assist-2026/utils/index';
 import KIcon from '../KIcon.vue';
 import type { HighlighterInfoByShiki } from '@/scripts/codeHighlight';
 import type { HighlighterInfo } from '@kuankuan/k-markdown-vue/src/supports/highlight';
