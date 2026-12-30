@@ -21,6 +21,11 @@
 - `link`
 - `email`
 
+## 硬换行
+
+- `hard-line-break`：渲染解析器识别出的硬换行，默认输出 `<br>`，无需额外配置。
+- 如需自定义换行表现，可在 `options.components` 中覆盖 `hard-line-break`。
+
 ## 列表与表格
 
 - `unordered-list`
