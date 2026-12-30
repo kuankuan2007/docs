@@ -6,7 +6,7 @@
           auto: 'os-follow',
           light: 'light',
           dark: 'night',
-        }[themeValue as string]!
+        }[themeValue as never]!
       "
       class="theme-button-icon"
     />
@@ -14,7 +14,7 @@
 </template>
 <script setup lang="ts">
 import KIcon from './KIcon.vue';
-import { themeValue, themeValueList } from '@kuankuan/assist-2026/theme';
+import { themeValue, themeValueList } from '@kuankuan/assist-2026/theme/index';
 function changeToNextTheme() {
   themeValue.value =
     themeValueList[(themeValueList.indexOf(themeValue.value) + 1) % themeValueList.length]!;
