@@ -55,6 +55,8 @@ export class KMarkdownNode<T extends Record<string, any> = Record<string, any>> 
 | `table-cell` | `KMarkdownTableCellNode` | `{ align?: 'left' \| 'center' \| 'right' }` |
 | `xml` | `KMarkdownXMLNode` | `{ name: string, attributes: Record<string, string> }` |
 
+围栏代码块和缩进代码块都会生成 `code-block` 节点。围栏代码块可从围栏后的信息字符串取得 `args.language`；缩进代码块不设置语言，解析时会移除每行开头的 4 个空格或 Tab。两种代码块的内容都不会继续进行子语法解析。
+
 如果遇到你需要彻底更改某个 Node 的抽象或携带更多状态参数。你并不需要直接硬编码去改组件源。可以通过修改实例化时的 `nodeMap`：
 
 ```typescript

@@ -43,6 +43,8 @@ This is a **Markdown** string.
 console.log(rootNode);
 ```
 
+默认流水线支持围栏代码块与缩进代码块（代码行以 4 个空格或 Tab 开始）、标题、引用、列表、表格和常见行内语法。表格单元格也会继续解析行内语法；代码块内容则保持原样，不会被当作 Markdown 继续解析。
+
 ## 3. 从语法树拿到什么？
 
 默认生成的 `rootNode` 是 `KMarkdownRootNode` 类的实例，它的 `content` 包含了按照解析结果平铺或嵌套的所有子节点层级（`KMarkdownTitleNode` / `KMarkdownParagraphNode` 等）。每一层级节点如果支持包含文本，它的对应 `content` 数组内可能是字符串字面量或嵌套的其他子代节点类型。

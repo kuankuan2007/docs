@@ -12,30 +12,27 @@
 
 | 语法组 | 包含语法 | 子内容解析起始组 |
 | --- | --- | --- |
-| `block` | 代码块、LaTeX 块 | （不解析） |
-| `post-block` | `#` 标题、`---` 标题、分割线 | `inline` |
+| `block-1` | 围栏代码块、缩进代码块、LaTeX 块 | （不解析） |
+| `block-2` | 表格 | `inline` |
+| `post-block-1` | `#` 标题 | `inline` |
+| `post-block-2` | Setext 标题、分割线 | `inline` |
 | `quote` | 引用块 | （默认） |
 | `pre-paragraph` | 分段处理 | （默认） |
-| `paragraph` | 表格、任务列表、无序列表、有序列表、段落 | （默认） |
+| `paragraph` | 任务列表、无序列表、有序列表 | （默认） |
 | `post-paragraph` | 段落 | （默认） |
-| `inline` | 行内代码、行内 LaTeX、粗体/斜体、删除线、上下标、图片、链接、邮箱、Emoji、XML | （默认） |
+| `inline` | 行内代码、行内 LaTeX、硬换行、粗体/斜体、删除线、上下标、图片、链接、邮箱、Emoji、XML | （默认） |
 
-默认由以下七个阶段顺次构成：
+默认流水线由以下九个阶段顺次构成：
 
-1. **`block`**:
-   包括 `code-block`、`latex-block`。这个组设置了 `next: null`。意味着命中它们的结构内部**不会**继续调用后续的任何匹配器（你肯定不希望在代码块里的 `**var**` 被意外加粗）。
-2. **`post-block`**:
-   包括 `title`（六级井号及下划线标题）、`line-between`（水平分割线）。设定为 `next: 'inline'`。意味着标题里面的文字只做行内分析。
-3. **`quote`**:
-   引用块语法。该组通常不设置 `next`，因此其子内容会从紧随其后的 `pre-paragraph` 开始递归解析。
-4. **`pre-paragraph`**:
-   负责将 Markdown 做分段（`segmentation`）判定。
-5. **`paragraph`**:
-   包括 `table`, `task-list`, `unordered-list`, `ordered-list`, 以及兜底的常规 `paragraph`。这一层将解析递归进入所有含有嵌套文本子元素的容器中。
-6. **`post-paragraph`**:
-   为了防止分段冲突进行的后置回扫。
-7. **`inline`**:
-   提取所有内联样式：`code-inline`, `latex-inline`, `bold`, `italic`, `line-through`, `sub`, `sup`, `image`, `link`, `email`, `emoji`, `xml`（HTML 标签提取）等...
+1. **`block-1`**：识别围栏代码块、缩进代码块和 LaTeX 块，并设置 `next: null`。这些块的内容不会继续交给其他匹配器处理，因此代码中的 Markdown 标记会原样保留。缩进代码块的非空行以 4 个空格或 Tab 开始，生成的也是 `code-block` 节点。
+2. **`block-2`**：识别表格，并设置 `next: 'inline'`，使单元格中的文字继续经过行内语法解析。
+3. **`post-block-1`**：识别 `#` 标题，标题内容交由 `inline` 组解析。
+4. **`post-block-2`**：识别 Setext 标题（标题下方使用 `===` 或 `---`）和水平分割线；标题内容交由 `inline` 组解析。
+5. **`quote`**：识别引用块。默认递归从后续的 `pre-paragraph` 组开始，使引用内容完整走过剩余流水线。
+6. **`pre-paragraph`**：按空行切分文本，为后续的列表和段落处理准备输入。
+7. **`paragraph`**：识别任务列表、无序列表和有序列表。
+8. **`post-paragraph`**：将未被前面结构匹配的文本作为普通段落处理。
+9. **`inline`**：处理行内代码、LaTeX、硬换行、文本样式、图片、链接、邮箱、Emoji 和 XML 标签等语法。
 
 ## 数据结构
 
